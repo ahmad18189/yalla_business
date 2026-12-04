@@ -52,12 +52,14 @@ const term = computed({
   get: () => terms.value[service.value],
   set: (v: number) => { terms.value[service.value] = Number(v) },
 })
-/* Each service tab carries its app's icon: Yalla ERP Plus's "+" tile (its site icon) and YallaSign's YB mark. */
+/* Each service tab carries its app's icon: Yalla ERP Plus as an app tile with rising report bars (in its indigo; no
+   plus sign, as a cross shape is not used), and YallaSign's YB mark. */
 const ErpPlusIcon: FunctionalComponent = () =>
   h("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" }, [
     h("rect", { width: 64, height: 64, rx: 14, fill: "#0e1624" }),
-    h("rect", { x: 27, y: 14, width: 10, height: 36, rx: 3, fill: "#6366f1" }),
-    h("rect", { x: 14, y: 27, width: 36, height: 10, rx: 3, fill: "#6366f1" }),
+    h("rect", { x: 13, y: 34, width: 9, height: 17, rx: 3, fill: "#6366f1" }),
+    h("rect", { x: 27.5, y: 24, width: 9, height: 27, rx: 3, fill: "#6366f1" }),
+    h("rect", { x: 42, y: 13, width: 9, height: 38, rx: 3, fill: "#818cf8" }),
   ])
 const SignIcon: FunctionalComponent = () =>
   h("img", { src: "/assets/yalla_business/images/logo-mark.webp", alt: "", width: 18, height: 18, style: "object-fit:contain" })
@@ -66,7 +68,7 @@ const serviceOptions = computed(() => props.data.panels.map((p) => ({ label: p.l
 
 /* The section's dot swarm shows the chosen app's icon: the ERP Plus tile, or YallaSign's mark and its pen. */
 const SWARM: Record<Panel["key"], { shape: string; tint: string }> = {
-  erp: { shape: "erp-plus", tint: "indigo" },
+  erp: { shape: "erp-bars", tint: "indigo" },
   sign: { shape: "yb sign-pen", tint: "lilac" },
 }
 const root = ref<HTMLElement>()

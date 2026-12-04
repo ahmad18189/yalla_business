@@ -54,9 +54,12 @@
       { cut: true, draw: function (g) { disc(g, 64, 23.5, 5.3); disc(g, 77, 23.5, 5.3); } },
       { fill: true, draw: function (g) { drawYB(g, 50, 50, 100); } }
     ] },
-    /* Yalla ERP Plus's site icon: a rounded tile with a plus. The plus beats; the tile is its frame. */
-    "erp-plus": { pulse: true, parts: [
-      { fill: true, draw: function (g) { rrect(g, 42, 20, 16, 60, 5); rrect(g, 20, 42, 60, 16, 5); } },
+    /* Yalla ERP Plus: a rounded app tile with three rising report bars (no plus sign: a cross shape is not used).
+       The bars rise and settle in turn, like live figures. */
+    "erp-bars": { pulse: true, parts: [
+      { fill: true, draw: function (g) { rrect(g, 24, 52, 13, 26, 4); }, anim: bar(0) },
+      { fill: true, draw: function (g) { rrect(g, 43.5, 38, 13, 40, 4); }, anim: bar(0.5) },
+      { fill: true, draw: function (g) { rrect(g, 63, 22, 13, 56, 4); }, anim: bar(1) },
       { w: 5, draw: function (g) { g.beginPath(); roundPath(g, 8, 8, 84, 84, 20); g.stroke(); } }
     ] },
     /* YallaSign: a pen signing its name on a line. The pen writes; the signature keeps still. */
@@ -75,6 +78,10 @@
       { w: 2.6, color: "amber", draw: function (g) { g.beginPath(); g.moveTo(10, 84); g.lineTo(90, 84); g.stroke(); } }
     ] }
   };
+  /* A bar that grows up from its base and settles, offset in time per bar. */
+  function bar(delay) {
+    return function (t) { var k = 0.9 + 0.1 * Math.sin((t - delay) * 2.2); return [1, 0, 0, 0, 50, 78, k]; };
+  }
   function rrect(g, x, y, w, h, r) { g.beginPath(); roundPath(g, x, y, w, h, r); g.fill(); }
   function roundPath(g, x, y, w, h, r) {
     g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
