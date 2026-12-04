@@ -37,6 +37,8 @@ interface Panel {
   /** Not shown as its own row any more: each card already shows its plan's limit. */
   limits?: { code: string; text: string }[]
   fineprint: string[]
+  /** Terms confirmed in the quotation (VAT, hosting, users…), shown as chips under the fine print's title. */
+  quoteItems?: string[]
 }
 interface Data { lang: "ar" | "en"; serviceLabel: string; termLabel: string; panels: Panel[]; words: Record<string, string> }
 
@@ -91,9 +93,10 @@ function card(plan: Plan) {
     subtitle: plan.name,
     description: en.value ? plan.blurb_en : plan.blurb_ar,
     limit: en.value ? plan.limit_en : plan.limit_ar,
+    // Only the recommended plan gets a badge; a "Package" label on the others said nothing.
     badge: plan.highlighted
       ? (en.value ? plan.highlight_label_en || "Recommended" : plan.highlight_label_ar || "نوصي بها")
-      : w("package"),
+      : undefined,
     highlighted: !!plan.highlighted,
     amount: monthly ? row.monthly_sar : row.total_sar,
     unit: monthly ? w("sarMonth") : w("sar"),
@@ -143,8 +146,13 @@ const OUTLINE = `${BTN} border border-solid border-outline-blue-1 bg-surface-bas
       </div>
     </div>
 
-    <div class="max-w-3xl text-center">
-      <p v-for="(f, i) in panel.fineprint" :key="f" class="m-0 mt-1 text-sm" :class="i === 0 ? 'font-semibold text-ink-gray-8' : 'text-ink-gray-5'">{{ f }}</p>
+    <!-- Fine print: its title, then the terms confirmed in the quotation as chips, then the remaining lines. -->
+    <div class="flex max-w-4xl flex-col items-center gap-2 text-center">
+      <p class="m-0 text-sm font-semibold text-ink-gray-8">{{ panel.fineprint[0] }}</p>
+      <div v-if="panel.quoteItems?.length" class="flex flex-wrap justify-center gap-2">
+        <span v-for="q in panel.quoteItems" :key="q" class="rounded-full border border-outline-gray-2 bg-surface-elevation-1 px-3 py-1 text-sm text-ink-gray-7">{{ q }}</span>
+      </div>
+      <p v-for="f in panel.fineprint.slice(1)" :key="f" class="m-0 max-w-3xl text-sm text-ink-gray-5">{{ f }}</p>
     </div>
   </div>
 </template>

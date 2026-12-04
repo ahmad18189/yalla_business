@@ -128,3 +128,12 @@ html.yb-swarm-on #yb-v3 .sm-pulse-ring-1 { background: transparent; }
 #yb-v3 .yep-start-stack > :not(.sm-section-head) { max-width: 42rem; margin-inline: auto; }
 /* Phones: the heading fills its line, so its small dot icon sits above it; leave that icon room. */
 @media (max-width: 759px) { #yb-v3 #ybs-inquiry .sm-section-head { padding-top: 3.25rem; } }
+
+/* Section rhythm: plain and tinted sections alternate (services, journey, tour, plans, why, quote, partners), and
+   every tinted one uses the same brand lilac, in place of a mix of lilac and cool grays with two grays side by side. */
+#yb-v3 { --yb-tint: rgba(241, 243, 255, 0.62); }
+html[data-sm-mode="dark"] #yb-v3 { --yb-tint: rgba(22, 16, 34, 0.55); }
+#yb-v3 :is(#ybs-journey, #ybs-erp-plans, #ybs-inquiry) { background: var(--yb-tint); }
+#yb-v3 :is(#ybs-services, #yep-ops, #ybs-why, #ybs-partners) { background: transparent; }
+/* Service tags in one colour: the brand purple (four were gray and Consulting's was teal). */
+#yb-v3 :is(.ybs-svc-kicker, .ybs-consult .ybs-kicker) { color: var(--ink-blue-6); }
