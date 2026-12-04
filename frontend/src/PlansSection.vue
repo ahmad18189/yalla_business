@@ -2,8 +2,12 @@
 /* Plans: Yalla ERP Plus and YallaSign price cards from the page's own catalogs, as Yalla UI TabButtons and
    PricingCard. Same rules as the original script (ERP: total price leads, terms 3/6/12; Sign: monthly price leads,
    terms monthly/6/annual). Each card's button carries data-service/plan/term, so the quote form picks the plan up. */
-import { computed, ref } from "vue"
+import { computed, h, ref, watch, type FunctionalComponent } from "vue"
 import { PricingCard, TabButtons } from "@yalla/ui-vue"
+
+declare global {
+  interface Window { ybSwarm?: { refresh(): void } }
+}
 
 interface Price { term_months: number; total_sar: number; monthly_sar: number; discount_percent?: number }
 interface Plan {
@@ -30,6 +34,7 @@ interface Panel {
   termLabels: Record<string, string>
   bigPrice: "total" | "monthly"
   catalog: Plan[]
+  /** Not shown as its own row any more: each card already shows its plan's limit. */
   limits?: { code: string; text: string }[]
   fineprint: string[]
 }
@@ -47,7 +52,31 @@ const term = computed({
   get: () => terms.value[service.value],
   set: (v: number) => { terms.value[service.value] = Number(v) },
 })
-const serviceOptions = computed(() => props.data.panels.map((p) => ({ label: p.label, value: p.key })))
+/* Each service tab carries its app's icon: Yalla ERP Plus's "+" tile (its site icon) and YallaSign's YB mark. */
+const ErpPlusIcon: FunctionalComponent = () =>
+  h("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" }, [
+    h("rect", { width: 64, height: 64, rx: 14, fill: "#0e1624" }),
+    h("rect", { x: 27, y: 14, width: 10, height: 36, rx: 3, fill: "#6366f1" }),
+    h("rect", { x: 14, y: 27, width: 36, height: 10, rx: 3, fill: "#6366f1" }),
+  ])
+const SignIcon: FunctionalComponent = () =>
+  h("img", { src: "/assets/yalla_business/images/logo-mark.webp", alt: "", width: 18, height: 18, style: "object-fit:contain" })
+const ICONS: Record<Panel["key"], FunctionalComponent> = { erp: ErpPlusIcon, sign: SignIcon }
+const serviceOptions = computed(() => props.data.panels.map((p) => ({ label: p.label, value: p.key, iconLeft: ICONS[p.key] })))
+
+/* The section's dot swarm shows the chosen app's icon: the ERP Plus tile, or YallaSign's mark and its pen. */
+const SWARM: Record<Panel["key"], { shape: string; tint: string }> = {
+  erp: { shape: "erp-plus", tint: "indigo" },
+  sign: { shape: "yb sign-pen", tint: "lilac" },
+}
+const root = ref<HTMLElement>()
+watch(service, (key) => {
+  const spot = root.value?.closest("section")?.querySelector<HTMLElement>("[data-swarm]")
+  if (!spot) return
+  spot.dataset.swarmShape = SWARM[key].shape
+  spot.dataset.swarmTint = SWARM[key].tint
+  window.ybSwarm?.refresh()
+})
 const termOptions = computed(() => panel.value.terms.map((m) => ({ label: panel.value.termLabels[String(m)], value: m })))
 
 function card(plan: Plan) {
@@ -84,29 +113,32 @@ const OUTLINE = `${BTN} border border-solid border-outline-blue-1 bg-surface-bas
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-6">
-    <TabButtons v-model="service" :options="serviceOptions" size="md" :aria-label="data.serviceLabel" />
-    <p class="m-0 max-w-2xl text-center text-lg leading-relaxed text-ink-gray-5">{{ panel.lead }}</p>
+  <div ref="root" class="flex flex-col items-center gap-5">
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <TabButtons v-model="service" :options="serviceOptions" size="md" :aria-label="data.serviceLabel" />
+      <span class="hidden h-6 w-px bg-outline-gray-2 sm:block" aria-hidden="true" />
+      <TabButtons v-model="term" :options="termOptions" size="md" :aria-label="data.termLabel" />
+    </div>
+    <p class="m-0 max-w-2xl text-center text-base leading-relaxed text-ink-gray-5">{{ panel.lead }}</p>
 
-    <ul v-if="panel.limits?.length" class="m-0 grid w-full max-w-3xl list-none gap-3 p-0 sm:grid-cols-3">
-      <li v-for="l in panel.limits" :key="l.code" class="flex flex-col items-center gap-1 rounded-2xl border border-outline-gray-2 bg-surface-elevation-1 p-4 text-center">
-        <strong class="text-2xl font-bold text-ink-blue-6" lang="en">{{ l.code }}</strong>
-        <span class="text-sm text-ink-gray-7">{{ l.text }}</span>
-      </li>
-    </ul>
-
-    <TabButtons v-model="term" :options="termOptions" size="md" :aria-label="data.termLabel" />
-
-    <div class="grid w-full gap-5 lg:grid-cols-3">
-      <PricingCard v-for="x in cards" :key="x.plan.plan_key" v-bind="x.c">
-        <a
-          href="#ybs-inquiry"
-          :data-service="panel.key"
-          :data-plan="x.plan.plan_key"
-          :data-term="term"
-          :class="x.c.highlighted ? SOLID : OUTLINE"
-        >{{ w("request") }}</a>
-      </PricingCard>
+    <!-- Phones: the plans swipe sideways, recommended first. Wide screens: three columns. -->
+    <div class="-mx-4 flex w-[calc(100%+2rem)] snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 pt-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:w-full lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:p-0">
+      <div
+        v-for="x in cards"
+        :key="x.plan.plan_key"
+        class="w-[84%] max-w-sm shrink-0 snap-center lg:w-auto lg:max-w-none"
+        :class="x.c.highlighted ? 'order-first lg:order-none' : ''"
+      >
+        <PricingCard v-bind="x.c">
+          <a
+            href="#ybs-inquiry"
+            :data-service="panel.key"
+            :data-plan="x.plan.plan_key"
+            :data-term="term"
+            :class="x.c.highlighted ? SOLID : OUTLINE"
+          >{{ w("request") }}</a>
+        </PricingCard>
+      </div>
     </div>
 
     <div class="max-w-3xl text-center">

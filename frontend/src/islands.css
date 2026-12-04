@@ -23,5 +23,8 @@
 :where(.yb-island) :where(a) { color: inherit; }
 :where(.yb-island) :where(img, svg) { display: block; max-width: 100%; }
 :where(.yb-island) :where(p, h1, h2, h3) { margin: 0; }
+/* The page puts its own teal ring 3px outside every focused button and link; inside islands use Yalla UI's ring
+   instead. (1,1,0): beats the page rule, loses to focus-visible utilities on the element. */
+#yb-v3 :where(.yb-island) :focus-visible { outline: var(--focus-outline-default); outline-offset: 0; }
 /* The page underlines links; island links (buttons, nav) do not. */
 .yb-island a { text-decoration: none; }

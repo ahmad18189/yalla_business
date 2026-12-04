@@ -121,3 +121,10 @@ html.yb-swarm-on #yb-v3 .sm-pulse-ring-1 { background: transparent; }
   #yb-v3 .ybs-partners img { filter: grayscale(1); opacity: 0.72; transition: filter 0.35s ease, opacity 0.35s ease; }
   #yb-v3 .ybs-partners li:hover img { filter: none; opacity: 1; }
 }
+
+/* Quote section: the column spans the normal page width so the heading's dot shape has room beside it; the steps
+   and the form keep the narrow 42rem reading width. */
+#yb-v3 .yep-start-stack { max-width: 80rem; }
+#yb-v3 .yep-start-stack > :not(.sm-section-head) { max-width: 42rem; margin-inline: auto; }
+/* Phones: the heading fills its line, so its small dot icon sits above it; leave that icon room. */
+@media (max-width: 759px) { #yb-v3 #ybs-inquiry .sm-section-head { padding-top: 3.25rem; } }
