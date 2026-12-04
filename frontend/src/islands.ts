@@ -1,7 +1,9 @@
 /* Yalla UI islands for the homepage. The page stays server-rendered (content, SEO); these mount Yalla UI components
    where it helps. Each island reads its props from a data-props JSON attribute on its mount element. */
 import { createApp, h, ref, type Component } from "vue"
-import { SiteHeader, YallaProvider, revealOnScroll } from "@yalla/ui-vue"
+import { SiteHeader, StepList, YallaProvider, revealOnScroll } from "@yalla/ui-vue"
+import InquiryForm from "./InquiryForm.vue"
+import PlansSection from "./PlansSection.vue"
 import ProductTour from "./ProductTour.vue"
 import "./islands.css"
 
@@ -53,6 +55,9 @@ const ISLANDS: Record<string, (props: Record<string, unknown>) => ReturnType<typ
       "onUpdate:locale": (v: Locale) => { if (v !== locale) applyLocale(v) },
     }),
   "product-tour": (props) => h(ProductTour, { data: props as never }),
+  "step-list": (props) => h(StepList as Component, props),
+  plans: (props) => h(PlansSection, { data: props as never }),
+  "inquiry-form": (props) => h(InquiryForm, { data: props as never }),
 }
 
 document.querySelectorAll<HTMLElement>("[data-island]").forEach((el) => {
@@ -62,5 +67,5 @@ document.querySelectorAll<HTMLElement>("[data-island]").forEach((el) => {
 
 /* Server-rendered blocks the page's own script leaves static rise into view (Yalla UI scroll reveal):
    grids and step lists bring their items in one after another. */
-revealOnScroll("#yb-v3 .ybs-svc-grid, #yb-v3 .ybs-steps, #yb-v3 .yep-process-track", { stagger: true })
-revealOnScroll("#yb-v3 .ybs-consult, #yb-v3 [data-island='product-tour'], #yb-v3 .ybs-partners-viewport, #yb-v3 .ybs2-form")
+revealOnScroll("#yb-v3 .ybs-svc-grid", { stagger: true })
+revealOnScroll("#yb-v3 .ybs-consult, #yb-v3 [data-island='product-tour'], #yb-v3 [data-island='plans'], #yb-v3 [data-island='inquiry-form'], #yb-v3 .ybs-partners-viewport")

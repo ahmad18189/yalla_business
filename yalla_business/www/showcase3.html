@@ -234,8 +234,9 @@
 				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("سبع خطوات في مسار واحد متصل — من جذب الفرصة إلى نمو منشأتك", "Seven connected steps on one path — from the opportunity to growing your company") }}</p>
 			</div>
 			<div class="ybs-pipeline">
-				<div class="ybs-pipeline__line" aria-hidden="true"></div>
-				<ol class="ybs-steps">
+				{#- Journey: the Yalla UI StepList island; the list inside shows until it mounts. -#}
+			<div data-island="step-list" data-props='{{ {"label": txt("كيف تتصل المنظومة", "How it connects"), "steps": [{"title": txt("جذب الفرص", "Attract"), "text": txt("حملات وفعاليات", "Campaigns and events"), "href": "#ybs-marketing"}, {"title": txt("إدارة العملاء", "Manage"), "text": txt("نظام CRM الذكي", "Smart CRM"), "href": "#ybs-yalla-erp"}, {"title": txt("تحويل الفرص", "Convert"), "text": txt("عروض الأسعار والمبيعات", "Quotes and sales"), "href": "#ybs-yalla-erp"}, {"title": txt("إتمام الاتفاق", "Close"), "text": txt("يلا ساين المعتمد", "Certified YallaSign"), "href": "#ybs-yallasign"}, {"title": txt("تشغيل المنشأة", "Operate"), "text": txt("المالية والمخزون", "Finance and stock"), "href": "#yep-ops"}, {"title": txt("أتمتة العمل", "Automate"), "text": txt("تحليل كاتب الذكي", "Kateb analysis"), "href": "#ybs-ai"}, {"title": txt("نمو المنشأة", "Grow"), "text": txt("توسع مستمر", "Steady growth"), "href": "#ybs-inquiry"}]}|tojson }}'>
+			<ol class="ybs-steps">
 					<li>
 						<a class="ybs-step" href="#ybs-marketing">
 							<span class="ybs-step-num"><i aria-hidden="true"></i>1</span>
@@ -300,6 +301,7 @@
 						</a>
 					</li>
 				</ol>
+			</div>
 			</div>
 		</div>
 	</section>
@@ -389,6 +391,25 @@
 				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]">{{ txt("الخطط", "Plans") }}</h2>
 				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("خطط بالريال السعودي ليلا ERP بلس ويلا ساين. اختر الخدمة، ثم المدة المناسبة لمنشأتك.", "Plans in Saudi riyal for Yalla ERP Plus and YallaSign. Choose the service, then the term that fits your company.") }}</p>
 			</div>
+			{#- Plans: a Yalla UI island (TabButtons + PricingCard). The original tabs inside show until it mounts. -#}
+			{%- set plans_props = {
+	"lang": sm_lang,
+	"serviceLabel": txt("اختر الخدمة", "Choose a service"),
+	"termLabel": txt("مدة الاشتراك", "Subscription term"),
+	"words": {"package": txt("باقة", "Package"), "sar": txt("ر.س", "SAR"), "sarMonth": txt("ر.س / شهر", "SAR / month"),
+		"sarPerMonth": txt("ر.س / شهرياً", "SAR / month"), "termTotal": txt("إجمالي المدة", "Term total"),
+		"totalForTerm": txt("إجمالي المدة المختارة", "Total for selected term"), "equivalent": txt("يعادل", "Equivalent to"),
+		"included": txt("ماذا يشمل؟", "What is included?"), "request": txt("اطلب هذه الخطة", "Request this plan")},
+	"panels": [
+		{"key": "erp", "label": txt("يلا ERP بلس", "Yalla ERP Plus"), "lead": txt("من الفوترة والمحاسبة الزكوية إلى النظام الكامل — بما يناسب شركات المملكة.", "From invoicing and zakat accounting to a full system — sized for Saudi companies."), "terms": [3, 6, 12],
+		 "termLabels": {"3": txt("3 أشهر", "3 months"), "6": txt("6 أشهر", "6 months"), "12": txt("12 شهر", "12 months")},
+		 "bigPrice": "total", "catalog": yep_catalog, "fineprint": [txt("نؤكد التفاصيل التجارية في عرض السعر", "Commercial details confirmed in the quotation"), txt("نوضح عدد المستخدمين والإعداد والدعم في عرض السعر المقدَّم لمنشأتك.", "User limits, setup and support details will be confirmed in your company’s quotation."), txt("يمكن مناقشة الإعداد والتنفيذ بعد استلام طلبك. ولا يوجد دفع من هذه الصفحة.", "Setup and implementation can be discussed after we receive your request. There is no checkout on this page.")]},
+		{"key": "sign", "label": txt("يلا ساين", "YallaSign"), "lead": txt("أسعار بالريال السعودي، مع حد واضح لعدد العقود بحسب الخطة.", "Prices in Saudi riyal, with a clear contract limit on each plan."), "terms": [1, 6, 12],
+		 "termLabels": {"1": txt("شهرياً", "Monthly"), "6": txt("6 أشهر", "6 months"), "12": txt("سنوي", "Annual")},
+		 "bigPrice": "monthly", "catalog": yep_sign_catalog, "limits": [{"code": "01", "text": txt("50 عقد شهرياً", "50 contracts per month")}, {"code": "02", "text": txt("200 عقد شهرياً", "200 contracts per month")}, {"code": "03", "text": txt("غير محدود — حد يومي 10,000 عقد", "Unlimited — 10,000 contracts daily cap")}], "fineprint": [txt("مستخدم إضافي بحسب احتياجك، بسعر يتراوح بين 30 و 50 ر.س شهرياً لكل مستخدم.", "Add extra users as needed, at 30 to 50 SAR per user per month."), txt("نوضح التفاصيل التجارية وضريبة القيمة المضافة في عرض السعر. ولا يوجد دفع من هذه الصفحة.", "Commercial details and VAT are confirmed in the quotation. There is no checkout on this page.")]}
+	]
+} -%}
+			<div data-island="plans" data-props='{{ plans_props|tojson }}'>
 			<div class="ybs-plan-tabs" role="tablist" aria-label="{{ txt('اختر الخدمة', 'Choose a service') }}">
 				<button type="button" class="ybs-plan-tab is-active" role="tab" id="ybs-tab-erp" data-plan-tab="erp" aria-selected="true" aria-controls="ybs-erp-panel" tabindex="0">{{ txt("يلا ERP بلس", "Yalla ERP Plus") }}</button>
 				<button type="button" class="ybs-plan-tab" role="tab" id="ybs-tab-sign" data-plan-tab="sign" aria-selected="false" aria-controls="ybs-sign-plans" tabindex="-1">{{ txt("يلا ساين", "YallaSign") }}</button>
@@ -427,6 +448,7 @@
 					<p>{{ txt("مستخدم إضافي بحسب احتياجك، بسعر يتراوح بين 30 و 50 ر.س شهرياً لكل مستخدم.", "Add extra users as needed, at 30 to 50 SAR per user per month.") }}</p>
 					<p class="sm-muted">{{ txt("نوضح التفاصيل التجارية وضريبة القيمة المضافة في عرض السعر. ولا يوجد دفع من هذه الصفحة.", "Commercial details and VAT are confirmed in the quotation. There is no checkout on this page.") }}</p>
 				</aside>
+			</div>
 			</div>
 		</div>
 	</section>
@@ -485,6 +507,7 @@
 				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("أرسلوا نبذة موجزة، وسنعود إليكم لمناقشة احتياج المنشأة والخطة المناسبة.", "Send a short brief and we will get back to you to discuss the right plan.") }}</p>
 			</div>
 			<span id="ybs-process"></span>
+			<div class="mb-10" data-island="step-list" data-props='{{ {"label": txt("ثلاث خطوات للانطلاق", "Three steps to begin"), "steps": [{"title": txt("أخبرونا باحتياج منشأتكم", "Tell us what your company needs"), "text": txt("عبر النموذج أدناه أو بالتواصل مع مستشارينا.", "Use the form below, or speak with our team.")}, {"title": txt("نقترح الحل الأنسب", "We recommend the right fit"), "text": txt("دراسة دقيقة وعرض سعر ملائم لحجم أعمالكم وفريقكم.", "A clear recommendation and a quote sized to your team.")}, {"title": txt("نبدأ التجهيز معكم", "We start the setup with you"), "text": txt("تهيئة الحساب، تدريب الكوادر، والربط الحكومي المعتمد.", "Account setup, team training, and the government connections you need.")}]}|tojson }}'>
 			<ol class="yep-process-track">
 				<li class="yep-process-step">
 					<span class="yep-process-num" lang="en">1</span>
@@ -502,6 +525,44 @@
 					<p>{{ txt("تهيئة الحساب، تدريب الكوادر، والربط الحكومي المعتمد.", "Account setup, team training, and the government connections you need.") }}</p>
 				</li>
 			</ol>
+			</div>
+{%- set form_props = {
+	"lang": sm_lang,
+	"labels": {"full_name": txt("الاسم الكامل", "Full name"), "company": txt("الشركة", "Company"), "email": txt("البريد الإلكتروني", "Email"),
+		"phone": txt("الجوال", "Phone"), "service_interest": txt("الخدمة", "Service"), "plan_interest": txt("الخطة", "Plan"),
+		"plan_term": txt("المدة", "Term"), "message": txt("الرسالة", "Message"),
+		"privacy": txt("أوافق على التواصل معي بشأن هذا الطلب.", "I agree to be contacted about this request.")},
+	"placeholders": {"full_name": txt("اسمك الكامل", "Your name"), "company": txt("اسم الشركة", "Company name"),
+		"service_interest": txt("اختر الخدمة", "Choose a service"), "message": txt("صف احتياج منشأتكم", "Describe what your company needs")},
+	"services": [
+		{"value": "marketing", "label": txt("يلا ماركتنج", "Yalla Marketing")}, {"value": "erp", "label": txt("يلا ERP بلس", "Yalla ERP Plus")},
+		{"value": "sign", "label": txt("يلا ساين", "YallaSign")}, {"value": "both", "label": txt("ERP بلس وساين معاً", "ERP Plus and YallaSign")},
+		{"value": "ai", "label": txt("يلا AI / كاتب", "Yalla AI / Kateb")}, {"value": "consulting", "label": txt("الاستشارات", "Consulting")}],
+	"plans": [
+		{"value": "lite", "group": "erp", "label": txt("يلا ERP بلس — الأساسية", "Yalla ERP Plus — Lite")},
+		{"value": "standard", "group": "erp", "label": txt("يلا ERP بلس — الأعمال", "Yalla ERP Plus — Standard")},
+		{"value": "professional", "group": "erp", "label": txt("يلا ERP بلس — الشاملة", "Yalla ERP Plus — Professional")},
+		{"value": "sign_01", "group": "sign", "label": txt("يلا ساين — 01", "YallaSign — 01")},
+		{"value": "sign_02", "group": "sign", "label": txt("يلا ساين — 02", "YallaSign — 02")},
+		{"value": "sign_03", "group": "sign", "label": txt("يلا ساين — 03", "YallaSign — 03")}],
+	"terms": [
+		{"value": "1", "group": "sign", "label": txt("شهرياً", "Monthly")}, {"value": "3", "group": "erp", "label": txt("3 أشهر", "3 months")},
+		{"value": "6", "label": txt("6 أشهر", "6 months")}, {"value": "12", "label": txt("12 شهر", "12 months")}],
+	"errors": {"full_name": txt("فضلاً اكتب اسمك الكامل.", "Please enter your full name."),
+		"email": txt("فضلاً أدخل بريد إلكتروني صحيح.", "Please enter a valid email."),
+		"phone": txt("فضلاً أدخل رقم جوال صحيح.", "Please enter a valid phone number."),
+		"service_interest": txt("فضلاً اختر الخدمة.", "Please choose a service."),
+		"privacy": txt("فضلاً وافق على التواصل بخصوص هذا الطلب.", "Please agree to be contacted about this request.")},
+	"text": {"planNone": txt("لم تُحدَّد بعد", "Not specified"), "send": txt("أرسل الطلب", "Send request"), "sending": txt("نرسل طلبك...", "Sending..."),
+		"rateLimited": txt("حاول مرة ثانية بعد قليل.", "Please try again shortly."),
+		"failed": txt("ما قدرنا نرسل الطلب. تأكد من البيانات وحاول مرة ثانية.", "Could not send the request. Check the details and try again."),
+		"offline": txt("ما قدرنا نرسل الطلب حالياً.", "The request could not be sent right now."),
+		"fieldDefault": txt("فضلاً أكمل هذا الحقل.", "Please complete this field."),
+		"success": txt("استلمنا طلبكم، وسنتواصل معكم قريباً.", "We received your request and will contact you soon."),
+		"back": txt("العودة إلى الخدمات", "Back to services")}
+} -%}
+			{#- Quote form: a Yalla UI island. The original form inside stays usable until it mounts (and if it cannot). -#}
+			<div data-island="inquiry-form" data-props='{{ form_props|tojson }}'>
 			<form class="sm-card ybs2-form" id="ybsForm" novalidate>
 				<div class="sm-field-grid">
 					<div class="sm-field">
@@ -581,6 +642,7 @@
 			<div class="sm-card ybs2-success" id="ybsSuccess" hidden tabindex="-1">
 				<p id="ybsSuccessMsg">{{ txt("استلمنا طلبكم، وسنتواصل معكم قريباً.", "We received your request and will contact you soon.") }}</p>
 				<a class="sm-btn sm-btn-outline" href="#ybs-services">{{ txt("العودة إلى الخدمات", "Back to services") }}</a>
+			</div>
 			</div>
 		</div>
 	</section>

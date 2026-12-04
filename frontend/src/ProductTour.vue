@@ -121,7 +121,7 @@ function onLeave(el: Element, done: () => void) {
   <div ref="rootEl" class="flex flex-col items-center gap-8">
     <TabButtons v-model="tab" :options="options" size="md" :aria-label="data.label" />
 
-    <div class="w-full max-w-5xl overflow-hidden rounded-[28px] border border-outline-gray-2 bg-surface-cards p-4 shadow-xl sm:p-7">
+    <div class="w-full max-w-5xl overflow-hidden rounded-[28px] border border-outline-gray-2 bg-surface-elevation-1 p-4 shadow-xl sm:p-7">
       <Transition mode="out-in" :css="false" @enter="onEnter" @leave="onLeave">
         <div :key="tab">
           <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -163,7 +163,7 @@ function onLeave(el: Element, done: () => void) {
                   v-for="(c, i) in data.kateb.clauses"
                   :key="c.label"
                   class="flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-base text-ink-gray-8 transition-colors duration-300"
-                  :class="i === scanned && !kateDone ? 'border-outline-blue-4 bg-surface-blue-2' : 'border-outline-gray-1 bg-surface-cards'"
+                  :class="i === scanned && !kateDone ? 'border-outline-blue-4 bg-surface-blue-2' : 'border-outline-gray-1 bg-surface-elevation-1'"
                 >
                   <span>{{ c.label }}</span>
                   <span class="relative flex items-center">

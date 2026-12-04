@@ -11,6 +11,12 @@ export default defineConfig({
   resolve: {
     // @yalla/ui-vue is linked from ../../yalla_ui/vue with its own node_modules: one copy of each runtime.
     dedupe: ["vue", "vue-router"],
+    // Libraries Yalla UI imports that the islands never use: swapped for stubs in this build only (see src/stubs).
+    alias: [
+      { find: /^vue-sonner\/style\.css$/, replacement: resolve(import.meta.dirname, "src/stubs/empty.css") },
+      { find: /^vue-sonner$/, replacement: resolve(import.meta.dirname, "src/stubs/vue-sonner.ts") },
+      { find: /^feather-icons$/, replacement: resolve(import.meta.dirname, "src/stubs/feather-icons.ts") },
+    ],
   },
   build: {
     outDir: resolve(import.meta.dirname, "../yalla_business/public/islands"),

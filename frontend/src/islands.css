@@ -19,6 +19,7 @@
   padding: 0;
   cursor: pointer;
 }
+:where(.yb-island) :where(input, textarea, select) { font: inherit; color: inherit; margin: 0; }
 :where(.yb-island) :where(a) { color: inherit; }
 :where(.yb-island) :where(img, svg) { display: block; max-width: 100%; }
 :where(.yb-island) :where(p, h1, h2, h3) { margin: 0; }
