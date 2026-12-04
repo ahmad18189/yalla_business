@@ -5950,9 +5950,10 @@ body.sm-page .sm-hero.sm-hero--nabd .sm-hero-stage-tag,
   }
 }
 html[data-sm-mode="dark"] .sm-hero.sm-hero--nabd {
+  /* See-through enough for the dot swarm behind it (the page is dark underneath). */
   background:
     radial-gradient(900px 420px at 80% 20%, rgba(176, 124, 255, 0.16), transparent 60%),
-    linear-gradient(180deg, #1a1228 0%, #120c1c 100%);
+    linear-gradient(180deg, rgba(26, 18, 40, 0.55) 0%, rgba(18, 12, 28, 0.55) 100%);
   color: #f4f0ea;
 }
 html[data-sm-mode="dark"] body.sm-page .sm-hero.sm-hero--nabd h1,
@@ -6873,3 +6874,8 @@ html[data-sm-mode="dark"] body.sm-page #ybs-partners {
   background: color-mix(in srgb, var(--sm-bg) 62%, transparent);
 }
 
+/* The living YB swarm takes the hero's picture spot; the 3D render stays as the fallback when it cannot run. */
+html.yb-swarm-on .sm-hero-nabd img,
+html.yb-swarm-on .sm-hero-halo {
+  visibility: hidden;
+}
