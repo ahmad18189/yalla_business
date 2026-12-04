@@ -66,3 +66,58 @@ html.yb-swarm-on #yb-v3 .sm-pulse-ring-1 { background: transparent; }
 #yb-v3 .sm-btn.sm-btn-outline:hover,
 #yb-v3 .sm-btn.sm-btn-ghost:hover { border-color: var(--outline-blue-4); background: var(--surface-base); }
 #yb-v3 .sm-btn:focus-visible { outline: 3px solid var(--outline-blue-4); outline-offset: 2px; }
+
+/* Phase 2: card text a step bigger and darker, for comfortable reading. */
+#yb-v3 .ybs-svc-kicker { font-size: 0.95rem; color: var(--ink-blue-6); letter-spacing: 0; }
+#yb-v3 .ybs-svc-body h3 { font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink-gray-9); }
+#yb-v3 .ybs-svc-body h3:lang(ar) { letter-spacing: 0; line-height: 1.45; }
+#yb-v3 .ybs-svc-body > p { font-size: 1.05rem; line-height: 1.65; color: var(--ink-gray-5); }
+#yb-v3 .ybs-svc-chips li { font-size: 0.85rem; padding: 0.35rem 0.75rem; }
+#yb-v3 .sm-pillar h3 { font-size: 1.25rem; color: var(--ink-gray-9); }
+#yb-v3 .sm-pillar p { font-size: 1rem; line-height: 1.65; color: var(--ink-gray-5); }
+#yb-v3 .yep-process-step h3 { font-size: 1.2rem; color: var(--ink-gray-9); }
+#yb-v3 .yep-process-step p { font-size: 1rem; line-height: 1.6; color: var(--ink-gray-5); }
+#yb-v3 #ybs-inquiry .yep-process-track { margin-block: 0 2.5rem; }
+
+/* Arabic is never set in the monospace face: its letters do not join there. */
+#yb-v3 .sm-hero-telemetry :lang(ar) { font-family: var(--sm-font); letter-spacing: 0; }
+
+/* Motion: the hero arrives in steps, cards lift under the pointer, logos come to colour, buttons press. */
+@keyframes ybRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #yb-v3 .sm-hero-copy > * { animation: ybRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  #yb-v3 .sm-hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+  #yb-v3 .sm-hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+  #yb-v3 .sm-hero-copy > :nth-child(4) { animation-delay: 0.26s; }
+  #yb-v3 .sm-hero-copy > :nth-child(5) { animation-delay: 0.36s; }
+  #yb-v3 .sm-hero-telemetry { animation: ybRise 0.9s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  #yb-v3 .sm-btn,
+  #yb-v3 .sm-hero-actions a { transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease; }
+  #yb-v3 .sm-btn:active,
+  #yb-v3 .sm-hero-actions a:active { transform: scale(0.97); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #yb-v3 .ybs-svc-card,
+  #yb-v3 .sm-pillar,
+  #yb-v3 .ybs-steps > li,
+  #yb-v3 .yep-process-step {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+  }
+  #yb-v3 .ybs-svc-card:hover,
+  #yb-v3 .sm-pillar:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 56px -28px rgba(36, 27, 58, 0.38);
+  }
+  #yb-v3 .ybs-steps > li:hover,
+  #yb-v3 .yep-process-step:hover { transform: translateY(-3px); }
+  #yb-v3 .ybs-svc-media img,
+  #yb-v3 .sm-pillar-img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  #yb-v3 .ybs-svc-card:hover .ybs-svc-media img,
+  #yb-v3 .sm-pillar:hover .sm-pillar-img { transform: scale(1.05); }
+  #yb-v3 .ybs-partners img { filter: grayscale(1); opacity: 0.72; transition: filter 0.35s ease, opacity 0.35s ease; }
+  #yb-v3 .ybs-partners li:hover img { filter: none; opacity: 1; }
+}

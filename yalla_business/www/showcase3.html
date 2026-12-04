@@ -52,9 +52,9 @@
 		<div class="sm-hero-glow sm-hero-glow--teal" aria-hidden="true"></div>
 		<div class="sm-wrap sm-hero-nabd-grid">
 			<div class="sm-hero-copy">
-				<p class="sm-hero-kicker mb-3 text-base font-semibold text-ink-blue-6"><span class="sm-hero-kicker-dot" aria-hidden="true"></span>{{ txt("كل أعمالك. في مكان واحد.", "All Business. One Place.") }}</p>
-				<h1 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.03em] [&:lang(ar)]:tracking-normal text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] [&:lang(ar)]:leading-[1.22] [&_em]:not-italic [&_em]:text-ink-blue-6">{% if sm_lang == "ar" %}تعرّف على <em>نبض</em> — العقل الذكي لإدارة أعمالك كلها.{% else %}Meet <em>NABD</em> — the intelligent core of your business.{% endif %}</h1>
-				<p class="sm-hero-lede mt-5 max-w-[42ch] text-[clamp(1.1rem,1.5vw,1.35rem)] leading-relaxed text-ink-gray-5">{{ txt("نبض هو العقل الذكي في يلا بزنس AI. يربط التسويق والتشغيل والمالية والتوقيع الإلكتروني وكاتب، لتتحرك كل فرصة وكل عملية بيع وكل عقد في منظومة واحدة مهيأة للمنشآت السعودية.", "NABD is the intelligent core of Yalla Business AI. It connects marketing, operations, finance, e-signing and Kateb, so every lead, sale and contract moves through one system built for Saudi businesses.") }}</p>
+				<p class="sm-hero-kicker mb-3 text-base font-semibold text-ink-blue-6"><span class="sm-hero-kicker-dot" aria-hidden="true"></span>{{ txt("نبض · العقل الذكي في يلا بزنس", "NABD · the intelligence inside Yalla Business") }}</p>
+				<h1 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.03em] [&:lang(ar)]:tracking-normal text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] [&:lang(ar)]:leading-[1.22] [&_em]:not-italic [&_em]:text-ink-blue-6">{% if sm_lang == "ar" %}أعمالك كلها. <em>نبض</em> واحد.{% else %}All your business. One <em>pulse</em>.{% endif %}</h1>
+				<p class="sm-hero-lede mt-5 max-w-[42ch] text-[clamp(1.1rem,1.5vw,1.35rem)] leading-relaxed text-ink-gray-5">{{ txt("نبض يربط التسويق والمبيعات والمالية والتوقيع في منظومة عربية واحدة متوافقة مع زاتكا، فتتحرك كل فرصة من أول تواصل حتى العقد الموقّع.", "NABD connects marketing, sales, finance and signing in one Arabic-first, ZATCA-ready system, so every opportunity moves from first contact to a signed contract.") }}</p>
 				<div class="sm-hero-actions">
 					<a class="inline-flex items-center justify-center gap-2 transition-colors shrink-0 no-underline focus-visible:focus-ring-blue text-ink-base bg-surface-blue-6 hover:bg-surface-blue-7 active:bg-surface-blue-8 h-12 text-lg-medium px-6 rounded-full" href="#ybs-inquiry" data-service="both">{{ sm.cta_quote }}</a>
 					<a class="inline-flex items-center justify-center gap-2 transition-colors shrink-0 no-underline focus-visible:focus-ring-blue text-ink-blue-6 bg-surface-base border border-solid border-outline-blue-1 hover:border-outline-blue-4 h-12 text-lg-medium px-6 rounded-full" href="#ybs-ecosystem">{{ txt("استكشف المنظومة", "Explore the ecosystem") }}</a>
@@ -118,511 +118,17 @@
 		</div>
 	</section>
 
-	<section class="sm-section" aria-labelledby="ybs-values-heading">
-		<div class="sm-wrap">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="sparkle star">
-				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]" id="ybs-values-heading">{{ txt("ما نقدمه", "What we offer") }}</h2>
-			</div>
-			<div class="sm-pillars">
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/value-localized.webp?v=20261009f" alt="" width="900" height="560" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("مهيأ للسوق السعودي", "Localized for Saudi Arabia") }}</h3>
-						<p>{{ txt("واجهة عربية، ومحاسبة متوافقة مع الزكاة، ودعم للفوترة الإلكترونية.", "Arabic-first workflows supporting Saudi accounting and electronic-invoicing needs.") }}</p>
-					</div>
-				</article>
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/value-setup.webp?v=20261009f" alt="" width="900" height="560" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("نرافقك في الإطلاق خطوة بخطوة", "Guided setup and launch") }}</h3>
-						<p>{{ txt("نساندك في الإعداد، وتجهيز البيانات، وتدريب فريقك، حتى الانطلاق.", "Guided setup, data preparation, training and launch support.") }}</p>
-					</div>
-				</article>
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/value-team.webp?v=20261009f" alt="" width="900" height="560" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("جهة اتصال واحدة مسؤولة", "One responsible team") }}</h3>
-						<p>{{ txt("منسق واضح يتابع معك الإعداد والدعم بعد الإطلاق.", "One clear point of contact for setup, support and follow-up.") }}</p>
-					</div>
-				</article>
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/value-grow.webp?v=20261009f" alt="" width="900" height="560" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("قابل للتوسع مع نموك", "Ready to grow") }}</h3>
-						<p>{{ txt("ابدأ بما تحتاجه اليوم، ووسّع النظام مع نمو منشأتك.", "Start with what you need today and expand as your company grows.") }}</p>
-					</div>
-				</article>
-			</div>
-		</div>
-	</section>
 
-	<section class="sm-section sm-section-alt" id="ybs-ecosystem" aria-labelledby="ybs-ecosystem-heading">
-		<div class="sm-wrap">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="team yb-pet" data-swarm-tint="mint">
-				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]" id="ybs-ecosystem-heading">{{ txt("منظومة يلا بزنس", "The Yalla Business ecosystem") }}</h2>
-				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("كل أعمالك في مكان واحد — أبسط، أذكى، وأقرب للنمو.", "All your work in one place — simpler, smarter, closer to growth.") }}</p>
-				<div class="ybs-logo-anchor" id="ybs-logo-anchor" aria-hidden="true"></div>
-			</div>
-			<div class="ybs-eco">
-				<div class="ybs-eco-group">
-					<p class="ybs-eco-label">{{ txt("خدمات مستقلة ضمن المنظومة", "Independent services in the ecosystem") }}</p>
-					<ul class="ybs-eco-grid">
-						<li>
-							<a class="ybs-eco-card" href="#ybs-marketing">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-marketing.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M6 20V12l14-6v20L6 20z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 12c3 1 6 4 6 8s-3 7-6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("التسويق", "Marketing") }}</strong>
-									<span>{{ txt("حملات وفعاليات", "Campaigns and events") }}</span>
-								</span>
-							</a>
-						</li>
-						<li>
-							<a class="ybs-eco-card" href="#ybs-yallasign">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-sign.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M8 7h11l5 5v13H8V7z" stroke="currentColor" stroke-width="2"/><path d="M19 7v5h5M11 18c3 4 6 6 10 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("ساين", "Sign") }}</strong>
-									<span>{{ txt("توقيع إلكتروني", "Electronic signing") }}</span>
-								</span>
-							</a>
-						</li>
-						<li>
-							<a class="ybs-eco-card" href="#ybs-consulting">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-consulting.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M8 24V10h16v14" stroke="currentColor" stroke-width="2"/><path d="M12 24v-6h8v6M10 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("الاستشارات", "Consulting") }}</strong>
-									<span>{{ txt("تحول رقمي مرن", "Flexible digital setup") }}</span>
-								</span>
-							</a>
-						</li>
-						<li>
-							<a class="ybs-eco-card" href="#ybs-ai">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-kateb.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="7" y="9" width="18" height="14" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="16" r="1.6" fill="currentColor"/><circle cx="19" cy="16" r="1.6" fill="currentColor"/><path d="M16 5v4M11 27h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("كاتب", "Kateb") }}</strong>
-									<span>{{ txt("مساعد المنظومة", "Ecosystem assistant") }}</span>
-								</span>
-							</a>
-						</li>
-					</ul>
-				</div>
-				<div class="ybs-eco-group">
-					<p class="ybs-eco-label">{{ txt("قدرات التشغيل — ضمن يلا إي آر بي بلس", "Operations — inside Yalla ERP Plus") }}</p>
-					<ul class="ybs-eco-grid">
-						<li>
-							<a class="ybs-eco-card" href="#ybs-yalla-erp">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-erp.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="4" y="7" width="24" height="18" rx="4" stroke="currentColor" stroke-width="2"/><path d="M9 13h14M9 18h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("التشغيل", "ERP") }}</strong>
-									<span>{{ txt("النظام الكامل للمنشأة", "Run the company") }}</span>
-								</span>
-							</a>
-						</li>
-						<li>
-							<a class="ybs-eco-card" href="#ybs-yalla-erp">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-finance.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2"/><path d="M16 10v12M12 13h6.5a2.5 2.5 0 0 1 0 5H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("المالية", "Finance") }}</strong>
-									<span>{{ txt("محاسبة وتقارير", "Accounting and reports") }}</span>
-								</span>
-							</a>
-						</li>
-						<li>
-							<a class="ybs-eco-card" href="#ybs-yalla-erp">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-crm.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><circle cx="11" cy="13" r="4" stroke="currentColor" stroke-width="2"/><circle cx="21" cy="13" r="4" stroke="currentColor" stroke-width="2"/><path d="M5 24c1.2-4 4.2-6 6-6s4.8 2 6 6M15 24c1.2-4 4.2-6 6-6s4.8 2 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("CRM", "CRM") }}</strong>
-									<span>{{ txt("علاقات ومتابعة", "Relationships and follow-up") }}</span>
-								</span>
-							</a>
-						</li>
-						<li>
-							<a class="ybs-eco-card" href="#ybs-yalla-erp">
-								<span class="ybs-eco-media">
-									<img src="/assets/yalla_business/images/illustrations/eco-hr.webp?v=20261009f" alt="" width="900" height="560" loading="lazy" decoding="async">
-									<span class="ybs-eco-icon" aria-hidden="true">
-										<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><circle cx="16" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M7 26c1.6-6 5.5-8 9-8s7.4 2 9 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-									</span>
-								</span>
-								<span class="ybs-eco-copy">
-									<strong>{{ txt("الموارد البشرية", "HR") }}</strong>
-									<span>{{ txt("فريق ورواتب", "Team and payroll") }}</span>
-								</span>
-							</a>
-						</li>
-					</ul>
-				</div>
-				<p class="ybs-eco-note">{{ txt("اضغط أي بطاقة للانتقال إلى الخدمة. المالية وCRM والموارد البشرية جزء من التشغيل، وليست منتجات منفصلة.", "Tap a card to open that service. Finance, CRM, and HR sit inside operations — they are not separate products.") }}</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="sm-section" id="ybs-journey" aria-labelledby="ybs-journey-heading">
-		<div class="sm-wrap">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="forward globe">
-				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]" id="ybs-journey-heading">{{ txt("كيف تتصل المنظومة", "How it connects") }}</h2>
-				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("سبع خطوات في مسار واحد متصل — من جذب الفرصة إلى نمو منشأتك", "Seven connected steps on one path — from the opportunity to growing your company") }}</p>
-			</div>
-			<div class="ybs-pipeline">
-				<div class="ybs-pipeline__line" aria-hidden="true"></div>
-				<ol class="ybs-steps">
-					<li>
-						<a class="ybs-step" href="#ybs-marketing">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>1</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("جذب الفرص", "Attract") }}</strong>
-								<span>{{ txt("حملات وفعاليات", "Campaigns and events") }}</span>
-							</span>
-						</a>
-					</li>
-					<li>
-						<a class="ybs-step" href="#ybs-yalla-erp">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>2</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("إدارة العملاء", "Manage") }}</strong>
-								<span>{{ txt("نظام CRM الذكي", "Smart CRM") }}</span>
-							</span>
-						</a>
-					</li>
-					<li>
-						<a class="ybs-step" href="#ybs-yalla-erp">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>3</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("تحويل الفرص", "Convert") }}</strong>
-								<span>{{ txt("عروض الأسعار والمبيعات", "Quotes and sales") }}</span>
-							</span>
-						</a>
-					</li>
-					<li>
-						<a class="ybs-step" href="#ybs-yallasign">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>4</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("إتمام الاتفاق", "Close") }}</strong>
-								<span>{{ txt("يلا ساين المعتمد", "Certified YallaSign") }}</span>
-							</span>
-						</a>
-					</li>
-					<li>
-						<a class="ybs-step" href="#yep-ops">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>5</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("تشغيل المنشأة", "Operate") }}</strong>
-								<span>{{ txt("المالية والمخزون", "Finance and stock") }}</span>
-							</span>
-						</a>
-					</li>
-					<li>
-						<a class="ybs-step" href="#ybs-ai">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>6</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("أتمتة العمل", "Automate") }}</strong>
-								<span>{{ txt("تحليل كاتب الذكي", "Kateb analysis") }}</span>
-							</span>
-						</a>
-					</li>
-					<li>
-						<a class="ybs-step ybs-step--end" href="#ybs-inquiry">
-							<span class="ybs-step-num"><i aria-hidden="true"></i>7</span>
-							<span class="ybs-step-copy">
-								<strong>{{ txt("نمو المنشأة", "Grow") }}</strong>
-								<span>{{ txt("توسع مستمر", "Steady growth") }}</span>
-							</span>
-						</a>
-					</li>
-				</ol>
-			</div>
-		</div>
-	</section>
-
-	<section id="ybs-story" class="ybs-story" aria-labelledby="ybs-story-heading">
-		<div class="ybs-story__pin">
-			<div class="ybs-story__canvas" aria-hidden="true">
-				<div class="nabd-console" data-nabd-console="eco">
-					<div class="nabd-console__bar">
-						<span class="nabd-console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-						<span>nabd · live activity</span>
-						<span class="nabd-console__state"><i class="sm-hero-live"></i><b data-nabd-state>LISTEN</b></span>
-					</div>
-					<ul class="nabd-feed">
-						<li data-step="0"><time>10:41:58</time><span data-msg="{{ txt('اتصال · تسويق، تشغيل، توقيع، كاتب', 'link · marketing, operations, sign, Kateb') }}"></span></li>
-						<li data-step="1"><time>10:41:59</time><span data-msg="{{ txt('عقد SA-220 · 14 بنداً · قراءة', 'contract SA-220 · 14 clauses · read') }}"></span></li>
-						<li data-step="2"><time>10:42:00</time><span data-msg="{{ txt('توجيه إلى يلا ساين · تم إشعار الموقّع', 'routed to YallaSign · signer notified') }}"></span></li>
-						<li data-step="3"><time>10:42:01</time><span data-msg="{{ txt('كاتب · خطر في البند 7 · يحتاج مراجعة', 'Kateb · risk on clause 7 · needs review') }}"></span></li>
-						<li data-step="4"><time>10:42:02</time><span data-msg="{{ txt('ملخص + استخراج + مهمة أُنشئت', 'summary + extract + task created') }}"></span></li>
-						<li data-step="5"><time>10:42:03</time><span data-msg="{{ txt('تم التوقيع · السجل محفوظ', 'signed · record stored') }}"></span></li>
-					</ul>
-					<div class="nabd-scan" aria-hidden="true"></div>
-				</div>
-			</div>
-			<div class="ybs-story__copy" data-swarm="side" data-swarm-bounds data-swarm-shape="gear plane">
-				<p class="ybs-kicker">{{ txt("خدمات يلا بزنس", "The Yalla Business ecosystem") }}</p>
-				<h2 id="ybs-story-heading" class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.1] [&:lang(ar)]:leading-[1.3]">{{ txt("من التشغيل اليومي إلى توقيع العقود", "From operations to signature") }}</h2>
-				<div class="ybs-chapters" role="group" aria-label="{{ txt('فصول القصة', 'Story chapters') }}">
-					<button type="button" data-chapter="erp" aria-pressed="false">{{ txt("التشغيل", "Operations") }}</button>
-					<button type="button" data-chapter="kateb" aria-pressed="false">{{ txt("كاتب", "Kateb") }}</button>
-					<button type="button" data-chapter="sign" aria-pressed="false">{{ txt("التوقيع", "Signature") }}</button>
-				</div>
-				<div class="ybs-captions">
-					<div class="ybs-caption is-active" data-scene="hub">
-						<p class="ybs-caption__title">{{ txt("كل أعمالكم في مكان واحد.", "All Business. One Place.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="erp">
-						<p class="ybs-caption__title">{{ txt("تصبح الأرقام والمستندات أوضح لاتخاذ القرار.", "Numbers and documents become decisions.") }}</p>
-						<p>{{ txt("المحاسبة والمخزون والموارد البشرية والمبيعات في نظام واحد مترابط.", "Accounting, inventory, HR and sales in one connected system.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="kateb">
-						<p class="ybs-caption__title">{{ txt("كاتب يقرأ العقد ويرصد الخطر قبل التوقيع.", "Kateb reads the contract and flags risk before you sign.") }}</p>
-						<p>{{ txt("ملخص، استخراج، ومهمة مراجعة على البند الذي يحتاج قرارك.", "A summary, an extract, and a review task on the clause that needs you.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="sign">
-						<p class="ybs-caption__title">{{ txt("وقّع واعتمد وفق الأنظمة. ويساعدك كاتب على فهم العقد.", "Sign and approve under Saudi rules. Kateb helps you understand the contract.") }}</p>
-						<p>{{ txt("للجهات والأفراد: توقيع العقود، مع مساعد يقرأ ويلخّص ويستخرج البيانات ويرصد المخاطر ويتابع المهام.", "For organizations and individuals: sign contracts, with an assistant that reads, summarizes, extracts data, flags risks and tracks tasks.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="done">
-						<p class="ybs-caption__title">{{ txt("خدماتك في منظومة واحدة، وتشغيلك أوضح.", "One ecosystem for more connected business.") }}</p>
-					</div>
-				</div>
-				<p class="ybs-note">{{ txt("يلا ERP بلس ويلا ساين خدمتان مستقلتان ضمن يلا بزنس.", "Yalla ERP Plus and YallaSign are independent services within the Yalla Business ecosystem.") }}</p>
-				<div class="ybs-story__actions">
-					<a class="sm-btn" href="#ybs-inquiry" data-service="both">{{ sm.cta_quote }}</a>
-					<a class="sm-btn sm-btn-outline" href="https://yallasign.ai" rel="noopener noreferrer">{{ txt("زيارة يلا ساين", "Visit YallaSign") }}</a>
-				</div>
-			</div>
-		</div>
-		<div class="ybs-mobile">
-			<article class="ybs-m-card" id="ybsMobileErp">
-				<h3>Yalla ERP Plus</h3>
-				<p>{{ txt("تصبح الأرقام والمستندات أوضح لاتخاذ القرار. المحاسبة والمخزون والموارد البشرية والمبيعات في نظام واحد مترابط.", "Numbers and documents become decisions. Accounting, inventory, HR and sales in one connected system.") }}</p>
-				<div class="ybs-m-mods" aria-hidden="true">
-					<div class="ybs-m-mod" id="ybs-m-accounting"><small>{{ txt("محاسبة", "Accounting") }}</small></div>
-					<div class="ybs-m-mod" id="ybs-m-invoices"><small>{{ txt("فواتير", "Invoices") }}</small></div>
-					<div class="ybs-m-mod" id="ybs-m-inventory"><small>{{ txt("مخزون", "Inventory") }}</small></div>
-					<div class="ybs-m-mod" id="ybs-m-hr"><small>{{ txt("موارد", "HR") }}</small></div>
-				</div>
-			</article>
-			<article class="ybs-m-card" id="ybsMobileKateb">
-				<h3>{{ txt("كاتب — مساعد يلا بزنس", "Kateb — the Yalla Business assistant") }}</h3>
-				<p>{{ txt("اسأل عن العقود والفواتير والعملاء. كاتب مساعد للمنظومة كلها، لا إضافة داخل التوقيع فقط.", "Ask about contracts, invoices, and customers. Kateb is an assistant for the whole ecosystem, not only a signing add-on.") }}</p>
-				<div class="ybs-m-doc" aria-hidden="true">
-					<p class="ybs-passage is-on">{{ txt("بنود الخدمة والنطاق التشغيلي.", "Service scope and operating terms.") }}</p>
-					<p class="ybs-passage is-on">{{ txt("التزامات الطرفين ومواعيد التسليم.", "Parties’ obligations and delivery dates.") }}</p>
-					<div class="ybs-kateb">
-						<span class="ybs-chip">{{ txt("ملخص", "Summary") }}</span>
-						<span class="ybs-chip">{{ txt("استخراج", "Extract") }}</span>
-						<span class="ybs-chip ybs-chip--flag">{{ txt("مراجعة", "Review") }}</span>
-						<span class="ybs-chip ybs-chip--task">{{ txt("مهمة", "Task") }}</span>
-					</div>
-				</div>
-			</article>
-			<article class="ybs-m-card" id="ybsMobileSign">
-				<h3>YallaSign</h3>
-				<p>{{ txt("توقيع واعتماد للمستندات والعقود وفق الأنظمة في المملكة، ومع كاتب تفهم العقد وتتابعه بوضوح أكبر.", "Sign and approve documents under Saudi regulations, and use Kateb to understand and follow the contract more clearly.") }}</p>
-				<div class="ybs-m-sign">
-					<div class="ybs-sign-block">
-						<div class="ybs-pad" id="ybsMobileSignPad" aria-hidden="true">
-							<svg class="ybs-sign-path" viewBox="0 0 180 52" preserveAspectRatio="xMidYMid meet">
-								<path id="ybsMobileSignature" d="M10 30 C16 16, 24 10, 34 22 C42 32, 46 42, 58 28 C68 14, 78 12, 90 26 C100 38, 110 40, 124 24 C134 14, 144 16, 158 26 C164 32, 168 28, 174 18 M20 44 C68 50, 118 48, 168 40" />
-							</svg>
-							<span class="ybs-pen">
-								<svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4B2C82" d="M3 21l3.6-1.2 12-12-2.4-2.4-12 12L3 21zm16.4-15.2l2.4 2.4 1.4-1.4c.5-.5.5-1.3 0-1.8l-1-1c-.5-.5-1.3-.5-1.8 0l-1 1z"/></svg>
-							</span>
-						</div>
-						<p class="ybs-ok"><span class="ybs-ok__mark"></span><span>{{ txt("تم التوقيع", "Signed successfully") }}</span></p>
-					</div>
-				</div>
-			</article>
-		</div>
-	</section>
-
-	<section id="yep-ops" class="ybs-story ybs-story--plus" aria-labelledby="yep-ops-heading">
-		<div class="ybs-story__pin">
-			<div class="ybs-story__canvas" aria-hidden="true">
-				<div class="nabd-console" data-nabd-console="ops">
-					<div class="nabd-console__bar">
-						<span class="nabd-console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-						<span>nabd · live activity</span>
-						<span class="nabd-console__state"><i class="sm-hero-live"></i><b data-nabd-state>IDLE</b></span>
-					</div>
-					<ul class="nabd-feed">
-						<li data-step="0"><time>10:42:01</time><span data-msg="{{ txt('عملية بيع · عطر عود 75 مل · 2 × 250.00', 'Sale · Oud perfume 75 ml · 2 × 250.00') }}"></span></li>
-						<li data-step="1"><time>10:42:01</time><span data-msg="{{ txt('فاتورة INV-1042 صدرت · مربوطة بالعميل', 'Invoice INV-1042 issued · customer linked') }}"></span></li>
-						<li data-step="2"><time>10:42:02</time><span data-msg="{{ txt('ضريبة 15٪ ← 75.00 ر.س', 'VAT 15% → 75.00 SAR') }}"></span></li>
-						<li data-step="3"><time>10:42:02</time><span data-msg="{{ txt('الإجمالي ← 575.00 ر.س · رمز الفاتورة مرفق', 'Total → 575.00 SAR · e-invoice QR attached') }}"></span></li>
-						<li data-step="4"><time>10:42:02</time><span data-msg="{{ txt('المخزون ← −2 وحدة · المستودع محدّث', 'Inventory → −2 units · warehouse synced') }}"></span></li>
-						<li data-step="5"><time>10:42:03</time><span data-msg="{{ txt('الصندوق ← +575.00 ر.س', 'Cash drawer → +575.00 SAR') }}"></span></li>
-						<li data-step="6"><time>10:42:03</time><span data-msg="{{ txt('الدفاتر ← تم ترحيل القيد', 'Ledger → journal entry posted') }}"></span></li>
-						<li data-step="7"><time>10:42:04</time><span data-msg="{{ txt('اكتملت العملية · تقرير اليوم محدّث', 'Complete · daily report refreshed') }}"></span></li>
-					</ul>
-					<div class="nabd-scan" aria-hidden="true"></div>
-				</div>
-			</div>
-			<div class="ybs-story__copy" data-swarm="side" data-swarm-bounds data-swarm-shape="chart rocket" data-swarm-tint="mint">
-				<p class="ybs-kicker">{{ txt("يلا ERP بلس", "Yalla ERP Plus") }}</p>
-				<h2 id="yep-ops-heading" class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.1] [&:lang(ar)]:leading-[1.3]">{{ txt("يوم شغل كامل. في مسار واحد.", "A full working day. One path.") }}</h2>
-				<div class="ybs-chapters" role="group" aria-label="{{ txt('فصول التشغيل', 'Operations chapters') }}">
-					<button type="button" data-chapter="sell" aria-pressed="false">{{ txt("البيع", "Sale") }}</button>
-					<button type="button" data-chapter="stock" aria-pressed="false">{{ txt("المخزون", "Stock") }}</button>
-					<button type="button" data-chapter="books" aria-pressed="false">{{ txt("الدفاتر", "Books") }}</button>
-				</div>
-				<div class="ybs-captions">
-					<div class="ybs-caption is-active" data-scene="hub">
-						<p class="ybs-caption__title">{{ txt("منشأتك لا تحتاج خمسة أنظمة. تحتاج حركة واحدة.", "Your company does not need five systems. It needs one movement.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="sell">
-						<p class="ybs-caption__title">{{ txt("الفاتورة تعرف السعر والضريبة والعميل.", "The invoice already knows price, VAT, and the customer.") }}</p>
-						<p>{{ txt("البيع لا يبقى في الكاشير حتى نهاية اليوم. يخرج كمستند محاسبي من اللحظة الأولى.", "The sale does not wait at the till until closing. It becomes an accounting document at once.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="stock">
-						<p class="ybs-caption__title">{{ txt("القطعة تخرج، والرصيد ينقص فوراً.", "The item leaves. The balance drops at once.") }}</p>
-						<p>{{ txt("الجرد لم يعد مهمة مسائية. المخزون يتبع الفاتورة، والمستودع يرى ما تراه المبيعات.", "Stock count is no longer an evening job. Inventory follows the invoice, and the warehouse sees what sales sees.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="books">
-						<p class="ybs-caption__title">{{ txt("الصندوق والمستحقات والتقارير تتحدث لغة واحدة.", "Cash, receivables, and reports speak one language.") }}</p>
-						<p>{{ txt("هذا هو التحول الرقمي: التشغيل اليومي يتحول إلى أرقام واضحة للقرار — مع مواءمة الفوترة الإلكترونية.", "That is digital transformation: daily work becomes numbers you can decide on — with electronic invoicing alignment.") }}</p>
-					</div>
-					<div class="ybs-caption" data-scene="done">
-						<p class="ybs-caption__title">{{ txt("إدارة أوضح، لأن كل خطوة تغذّي اللي بعدها.", "Clearer management, because each step feeds the next.") }}</p>
-					</div>
-				</div>
-				<p class="ybs-note">{{ txt("يلا ERP بلس يربط المبيعات والمخزون والمحاسبة والموارد البشرية في تشغيل واحد لمنشأتك.", "Yalla ERP Plus connects sales, inventory, accounting, and HR into one operating rhythm for your company.") }}</p>
-				<div class="ybs-story__actions">
-					<a class="sm-btn" href="#ybs-inquiry" data-service="erp">{{ sm.cta_quote }}</a>
-					<a class="sm-btn sm-btn-outline" href="{{ sm.yalla_erpplus_url }}" target="_blank" rel="noopener noreferrer">{{ txt("زيارة يلا ERP بلس", "Visit Yalla ERP Plus") }}</a>
-				</div>
-			</div>
-		</div>
-		<div class="ybs-mobile">
-			<article class="ybs-m-card" id="yepMobileSell">
-				<h3>{{ txt("البيع يصدر المستند", "The sale issues the document") }}</h3>
-				<p>{{ txt("فاتورة ضريبية من نفس النظام: السعر، والعميل، والضريبة — بدون إعادة إدخال في المحاسبة.", "A VAT invoice from the same system: price, customer, and tax — without re-entering it in the books.") }}</p>
-				<div class="ybs-m-mods" aria-hidden="true">
-					<div class="ybs-m-mod" id="yep-m-invoice"><small>{{ txt("فاتورة", "Invoice") }}</small></div>
-					<div class="ybs-m-mod" id="yep-m-vat"><small>{{ txt("ضريبة 15٪", "VAT 15%") }}</small></div>
-				</div>
-			</article>
-			<article class="ybs-m-card" id="yepMobileStock">
-				<h3>{{ txt("المخزون يتبع الفاتورة", "Stock follows the invoice") }}</h3>
-				<p>{{ txt("كل خروج من المستودع مربوط بالبيع. الرصيد ينقص لحظة خروج القطعة، لا في جرد نهاية اليوم.", "Every warehouse exit is tied to the sale. The balance drops when the item leaves, not in the evening count.") }}</p>
-				<div class="ybs-m-mods" aria-hidden="true">
-					<div class="ybs-m-mod" id="yep-m-box"><small>{{ txt("صنف", "Item") }}</small></div>
-					<div class="ybs-m-mod" id="yep-m-qty"><small>{{ txt("رصيد", "Balance") }}</small></div>
-				</div>
-			</article>
-			<article class="ybs-m-card" id="yepMobileBooks">
-				<h3>{{ txt("الدفاتر تعكس الواقع", "The books reflect reality") }}</h3>
-				<p>{{ txt("الصندوق أو المستحق يظهر مع العملية، والتقارير تعرض القرار لا الملفات المتفرقة — مع مسار فوترة إلكترونية.", "Cash or receivables appear with the transaction, and reports show the decision — not scattered files — with an electronic invoicing path.") }}</p>
-				<div class="yep-steps yep-steps--mobile" aria-hidden="true">
-					<span>{{ txt("فاتورة", "Invoice") }}</span>
-					<span>{{ txt("مخزون", "Stock") }}</span>
-					<span>{{ txt("صندوق", "Cash") }}</span>
-					<span>{{ txt("تقرير", "Report") }}</span>
-				</div>
-			</article>
-		</div>
-	</section>
-
-	<section class="sm-section" id="ybs-marketing" aria-labelledby="ybs-marketing-heading">
-		<div class="sm-wrap">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="megaphone camera play">
-				<p class="ybs-kicker mb-3 text-base font-semibold text-ink-blue-6">{{ txt("يلا ماركتنج", "Yalla Marketing") }}</p>
-				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]" id="ybs-marketing-heading">{{ txt("ما نقدمه في التسويق والفعاليات", "What we provide in marketing and events") }}</h2>
-				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("من تخطيط الحملة والفعالية إلى إدارة يوم الحدث، ثم إدخال الفرص في CRM وقياس الأداء — مسار واحد يصل إلى المبيعات.", "From planning the campaign and the event, to running the day itself, then sending opportunities into CRM and measuring performance — one path that reaches sales.") }}</p>
-			</div>
-			<div class="sm-pillars">
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/mkt-campaigns.webp?v=20261009f" alt="" width="640" height="640" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("الحملات", "Campaigns") }}</h3>
-						<p>{{ txt("نصمّم الحملات ونشغّلها بقياس واضح، حتى تصل الرسالة للجمهور الصحيح وتعود بفرص يمكن متابعتها.", "We design and run campaigns with a clear measure of results, so the message reaches the right audience and comes back as opportunities you can follow.") }}</p>
-					</div>
-				</article>
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/mkt-event-plan.webp?v=20261009f" alt="" width="640" height="640" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("تخطيط الفعاليات", "Event planning") }}</h3>
-						<p>{{ txt("نخطط الفعالية من الفكرة إلى الجدول: المكان، البرنامج، والضيوف — قبل يوم الحدث بوضوح.", "We plan the event from idea to schedule: venue, programme, and guests — so the day itself is clear in advance.") }}</p>
-					</div>
-				</article>
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/mkt-event-run.webp?v=20261009f" alt="" width="640" height="640" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("إدارة الفعاليات", "Event management") }}</h3>
-						<p>{{ txt("ندير يوم الفعالية على الأرض: التسجيل، التشغيل، والتنسيق بين الفرق حتى تسير التجربة بسلاسة.", "We run the event on the day: registration, operations, and coordination between teams, so the experience stays smooth.") }}</p>
-					</div>
-				</article>
-				<article class="sm-pillar">
-					<div class="sm-pillar-media">
-						<img class="sm-pillar-img" src="/assets/yalla_business/images/illustrations/mkt-leads.webp?v=20261009f" alt="" width="640" height="640" loading="lazy">
-					</div>
-					<div class="sm-pillar-body">
-						<h3>{{ txt("الفرص، CRM، والأداء", "Leads, CRM, and performance") }}</h3>
-						<p>{{ txt("تدخل فرص الحملة والفعالية إلى CRM، وتتابعها المبيعات، ونقيس الأداء حتى لا يبقى التسويق منفصلاً عن البيع.", "Campaign and event opportunities enter CRM, sales follows them, and we measure performance so marketing is not separate from selling.") }}</p>
-					</div>
-				</article>
-			</div>
-			<div class="ybs-mkt-actions">
-				<a class="sm-btn" href="#ybs-inquiry" data-service="marketing">{{ sm.cta_quote }}</a>
-				<a class="sm-btn sm-btn-outline" href="#ybs-services">{{ txt("كل الخدمات", "All services") }}</a>
-			</div>
-		</div>
-	</section>
 
 	<section class="sm-section" id="ybs-services" aria-labelledby="ybs-services-heading">
+		<span id="ybs-ecosystem"></span>
 		<div class="sm-wrap">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="bot gear" data-swarm-tint="mint">
+			<div class="sm-section-head" data-swarm="side" data-swarm-shape="team yb-pet bot" data-swarm-tint="mint">
 				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]" id="ybs-services-heading">{{ txt("خدمات يلا بزنس", "Yalla Business services") }}</h2>
 				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("أربع قدرات في منظومة واحدة: تسويق، تشغيل، توقيع، وكاتب — والاستشارات عند الحاجة.", "Four capabilities in one ecosystem: marketing, operations, signing, and Kateb — plus consulting when you need it.") }}</p>
 			</div>
 			<div class="ybs-svc-grid">
-				<article class="ybs-svc-card" aria-labelledby="ybs-svc-marketing-heading">
+				<article class="ybs-svc-card" id="ybs-marketing" aria-labelledby="ybs-svc-marketing-heading">
 					<div class="ybs-svc-media">
 						<img src="/assets/yalla_business/images/illustrations/svc-marketing.webp?v=20261009f" alt="" width="900" height="560" loading="lazy">
 					</div>
@@ -721,6 +227,162 @@
 		</div>
 	</section>
 
+	<section class="sm-section" id="ybs-journey" aria-labelledby="ybs-journey-heading">
+		<div class="sm-wrap">
+			<div class="sm-section-head" data-swarm="side" data-swarm-shape="forward globe">
+				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]" id="ybs-journey-heading">{{ txt("كيف تتصل المنظومة", "How it connects") }}</h2>
+				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("سبع خطوات في مسار واحد متصل — من جذب الفرصة إلى نمو منشأتك", "Seven connected steps on one path — from the opportunity to growing your company") }}</p>
+			</div>
+			<div class="ybs-pipeline">
+				<div class="ybs-pipeline__line" aria-hidden="true"></div>
+				<ol class="ybs-steps">
+					<li>
+						<a class="ybs-step" href="#ybs-marketing">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>1</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("جذب الفرص", "Attract") }}</strong>
+								<span>{{ txt("حملات وفعاليات", "Campaigns and events") }}</span>
+							</span>
+						</a>
+					</li>
+					<li>
+						<a class="ybs-step" href="#ybs-yalla-erp">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>2</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("إدارة العملاء", "Manage") }}</strong>
+								<span>{{ txt("نظام CRM الذكي", "Smart CRM") }}</span>
+							</span>
+						</a>
+					</li>
+					<li>
+						<a class="ybs-step" href="#ybs-yalla-erp">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>3</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("تحويل الفرص", "Convert") }}</strong>
+								<span>{{ txt("عروض الأسعار والمبيعات", "Quotes and sales") }}</span>
+							</span>
+						</a>
+					</li>
+					<li>
+						<a class="ybs-step" href="#ybs-yallasign">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>4</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("إتمام الاتفاق", "Close") }}</strong>
+								<span>{{ txt("يلا ساين المعتمد", "Certified YallaSign") }}</span>
+							</span>
+						</a>
+					</li>
+					<li>
+						<a class="ybs-step" href="#yep-ops">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>5</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("تشغيل المنشأة", "Operate") }}</strong>
+								<span>{{ txt("المالية والمخزون", "Finance and stock") }}</span>
+							</span>
+						</a>
+					</li>
+					<li>
+						<a class="ybs-step" href="#ybs-ai">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>6</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("أتمتة العمل", "Automate") }}</strong>
+								<span>{{ txt("تحليل كاتب الذكي", "Kateb analysis") }}</span>
+							</span>
+						</a>
+					</li>
+					<li>
+						<a class="ybs-step ybs-step--end" href="#ybs-inquiry">
+							<span class="ybs-step-num"><i aria-hidden="true"></i>7</span>
+							<span class="ybs-step-copy">
+								<strong>{{ txt("نمو المنشأة", "Grow") }}</strong>
+								<span>{{ txt("توسع مستمر", "Steady growth") }}</span>
+							</span>
+						</a>
+					</li>
+				</ol>
+			</div>
+		</div>
+	</section>
+
+{#- Product tour data (sample lines from the page's own story). Kept in the template so content edits need no restart. -#}
+{%- set _ar = sm_lang == "ar" -%}
+{%- set tour_props = {
+	"label": txt("فصول القصة", "Story chapters"),
+	"locale": "ar-SA-u-nu-latn" if _ar else "en-SA",
+	"more": "‹" if _ar else "›",
+	"tabs": [
+		{"key": "ops", "label": txt("التشغيل", "Operations"), "product": txt("يلا ERP بلس", "Yalla ERP Plus"),
+		 "title": txt("الفاتورة تعرف السعر والضريبة والعميل.", "The invoice already knows price, VAT, and the customer."),
+		 "body": txt("البيع لا يبقى في الكاشير حتى نهاية اليوم. يخرج كمستند محاسبي من اللحظة الأولى.", "The sale does not wait at the till until closing. It becomes an accounting document at once."),
+		 "link": {"label": txt("زيارة يلا ERP بلس", "Visit Yalla ERP Plus"), "href": sm.yalla_erpplus_url}},
+		{"key": "kateb", "label": txt("كاتب", "Kateb"), "product": txt("كاتب — مساعد يلا بزنس", "Kateb — the Yalla Business assistant"),
+		 "title": txt("كاتب يقرأ العقد ويرصد الخطر قبل التوقيع.", "Kateb reads the contract and flags risk before you sign."),
+		 "body": txt("ملخص، استخراج، ومهمة مراجعة على البند الذي يحتاج قرارك.", "A summary, an extract, and a review task on the clause that needs you.")},
+		{"key": "sign", "label": txt("التوقيع", "Signature"), "product": txt("يلا ساين", "YallaSign"),
+		 "title": txt("وقّع واعتمد وفق الأنظمة. ويساعدك كاتب على فهم العقد.", "Sign and approve under Saudi rules. Kateb helps you understand the contract."),
+		 "body": txt("للجهات والأفراد: توقيع العقود، مع مساعد يقرأ ويلخّص ويستخرج البيانات ويرصد المخاطر ويتابع المهام.", "For organizations and individuals: sign contracts, with an assistant that reads, summarizes, extracts data, flags risks and tracks tasks."),
+		 "link": {"label": txt("زيارة يلا ساين", "Visit YallaSign"), "href": sm.yalla_sign_url}}
+	],
+	"ops": {
+		"sale": txt("عملية بيع · عطر عود 75 مل · 2 × 250.00", "Sale · Oud perfume 75 ml · 2 × 250.00"),
+		"stats": [
+			{"label": txt("فاتورة", "Invoice"), "text": "INV-1042"},
+			{"label": txt("ضريبة 15٪", "VAT 15%"), "money": 75},
+			{"label": txt("الإجمالي", "Total"), "money": 575}
+		],
+		"ledger": [
+			{"key": "inv", "at": frappe.utils.nowdate(), "label": "INV-1042", "detail": txt("عطر عود 75 مل · 2 × 250.00", "Oud perfume 75 ml · 2 × 250.00"), "debit": 575, "balance": 575},
+			{"key": "cash", "at": frappe.utils.nowdate(), "label": txt("الصندوق", "Cash drawer"), "credit": 575, "balance": 0}
+		],
+		"ledgerLabels": {} if _ar else {"dateLabel": "Date", "descriptionLabel": "Description", "debitLabel": "Debit", "creditLabel": "Credit", "balanceLabel": "Balance", "emptyLabel": "No entries"},
+		"events": [
+			{"tone": "success", "label": txt("فاتورة INV-1042 صدرت · مربوطة بالعميل", "Invoice INV-1042 issued · customer linked")},
+			{"tone": "success", "label": txt("المخزون ← −2 وحدة · المستودع محدّث", "Inventory → −2 units · warehouse synced")},
+			{"tone": "success", "label": txt("الدفاتر ← تم ترحيل القيد", "Ledger → journal entry posted")},
+			{"tone": "info", "label": txt("اكتملت العملية · تقرير اليوم محدّث", "Complete · daily report refreshed")}
+		]
+	},
+	"kateb": {
+		"doc": txt("عقد SA-220 · 14 بنداً · قراءة", "contract SA-220 · 14 clauses · read"),
+		"clauses": [
+			{"tone": "success", "label": txt("بنود الخدمة والنطاق التشغيلي.", "Service scope and operating terms.")},
+			{"tone": "success", "label": txt("التزامات الطرفين ومواعيد التسليم.", "Parties’ obligations and delivery dates.")},
+			{"tone": "warning", "label": txt("كاتب · خطر في البند 7 · يحتاج مراجعة", "Kateb · risk on clause 7 · needs review")}
+		],
+		"actions": [txt("ملخص", "Summary"), txt("استخراج", "Extract"), txt("مراجعة", "Review"), txt("مهمة", "Task")],
+		"done": txt("ملخص + استخراج + مهمة أُنشئت", "summary + extract + task created")
+	},
+	"sign": {
+		"status": txt("تم التوقيع", "Signed successfully"),
+		"steps": [
+			{"label": txt("عقد SA-220 · قراءة", "Contract SA-220 · read"), "state": "done"},
+			{"label": txt("توجيه إلى يلا ساين · تم إشعار الموقّع", "Routed to YallaSign · signer notified"), "state": "done"},
+			{"label": txt("تم التوقيع · السجل محفوظ", "Signed · record stored"), "state": "current"}
+		]
+	}
+} -%}
+	<section class="sm-section" id="yep-ops" aria-labelledby="ybs-product-heading">
+		<span id="ybs-story"></span>
+		<div class="sm-wrap">
+			<div class="sm-section-head" data-swarm="side" data-swarm-shape="gear plane">
+				<p class="ybs-kicker mb-3 text-base font-semibold text-ink-blue-6">{{ txt("يلا ERP بلس · كاتب · يلا ساين", "Yalla ERP Plus · Kateb · YallaSign") }}</p>
+				<h2 id="ybs-product-heading" class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]">{{ txt("من التشغيل اليومي إلى توقيع العقود", "From operations to signature") }}</h2>
+				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("منشأتك لا تحتاج خمسة أنظمة. تحتاج حركة واحدة.", "Your company does not need five systems. It needs one movement.") }}</p>
+			</div>
+			{#- Product tour: a Yalla UI island. The list inside shows until it mounts (and without scripts). -#}
+			<div data-island="product-tour" data-props='{{ tour_props|tojson }}'>
+				<ul class="mx-auto grid max-w-3xl list-none gap-6 p-0">
+				{%- for tab in tour_props.tabs %}
+					<li><h3 class="m-0 text-xl font-bold text-ink-gray-9">{{ tab.product }} — {{ tab.title }}</h3><p class="m-0 mt-2 text-lg text-ink-gray-5">{{ tab.body }}</p></li>
+				{%- endfor %}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+
+
+
 	<section class="sm-section sm-section-alt ybs-plans" id="ybs-erp-plans" data-lang="{{ sm_lang }}">
 		<div class="sm-wrap">
 			<div class="sm-section-head">
@@ -738,16 +400,6 @@
 				<div class="yep-plan-grid sm-price-grid"></div>
 				<aside class="ybs2-fineprint">
 					<p>{{ txt("نؤكد التفاصيل التجارية في عرض السعر", "Commercial details confirmed in the quotation") }}</p>
-					<dl class="ybs2-facts">
-						<div><dt>{{ txt("ضريبة القيمة المضافة", "VAT") }}</dt><dd>{{ txt("تُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("الاستضافة", "Hosting") }}</dt><dd>{{ txt("تُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("عدد المستخدمين", "Users") }}</dt><dd>{{ txt("يُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("الإعداد", "Setup") }}</dt><dd>{{ txt("يُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("التدريب", "Training") }}</dt><dd>{{ txt("يُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("الدعم", "Support") }}</dt><dd>{{ txt("يُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("التخصيص", "Customization") }}</dt><dd>{{ txt("يُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-						<div><dt>{{ txt("التجديد", "Renewal") }}</dt><dd>{{ txt("يُحدَّد في العرض", "Confirmed in quotation") }}</dd></div>
-					</dl>
 					<p class="sm-muted">{{ txt("نوضح عدد المستخدمين والإعداد والدعم في عرض السعر المقدَّم لمنشأتك.", "User limits, setup and support details will be confirmed in your company’s quotation.") }}</p>
 					<p class="sm-muted">{{ txt("يمكن مناقشة الإعداد والتنفيذ بعد استلام طلبك. ولا يوجد دفع من هذه الصفحة.", "Setup and implementation can be discussed after we receive your request. There is no checkout on this page.") }}</p>
 				</aside>
@@ -773,12 +425,6 @@
 				<div class="yep-plan-grid sm-price-grid"></div>
 				<aside class="ybs2-fineprint">
 					<p>{{ txt("مستخدم إضافي بحسب احتياجك، بسعر يتراوح بين 30 و 50 ر.س شهرياً لكل مستخدم.", "Add extra users as needed, at 30 to 50 SAR per user per month.") }}</p>
-					<dl class="ybs2-facts">
-						<div><dt>{{ txt("الخطة 01", "Plan 01") }}</dt><dd>{{ txt("50 عقد / شهر", "50 contracts / month") }}</dd></div>
-						<div><dt>{{ txt("الخطة 02", "Plan 02") }}</dt><dd>{{ txt("200 عقد / شهر", "200 contracts / month") }}</dd></div>
-						<div><dt>{{ txt("الخطة 03", "Plan 03") }}</dt><dd>{{ txt("غير محدود، بحد 10,000 عقد يومياً", "Unlimited, 10,000 contracts daily") }}</dd></div>
-						<div><dt>{{ txt("مستخدم إضافي", "Extra user") }}</dt><dd>{{ txt("30–50 ر.س / شهر", "30–50 SAR / month") }}</dd></div>
-					</dl>
 					<p class="sm-muted">{{ txt("نوضح التفاصيل التجارية وضريبة القيمة المضافة في عرض السعر. ولا يوجد دفع من هذه الصفحة.", "Commercial details and VAT are confirmed in the quotation. There is no checkout on this page.") }}</p>
 				</aside>
 			</div>
@@ -831,12 +477,14 @@
 		</div>
 	</section>
 
-	<section class="sm-section yep-process" id="ybs-process">
-		<div class="sm-wrap">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="forward rocket" data-swarm-tint="mint">
-				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]">{{ txt("ثلاث خطوات للانطلاق", "Three steps to begin") }}</h2>
-				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("مسار سريع وسلس لنقل أعمالكم إلى المنظومة الموحدة", "A short path into one system for the whole company.") }}</p>
+
+	<section class="sm-section" id="ybs-inquiry">
+		<div class="sm-wrap yep-start-stack">
+			<div class="sm-section-head" data-swarm="side" data-swarm-shape="chat plane">
+				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]">{{ txt("لنتفق على الخطوة التالية", "Let’s arrange the next step") }}</h2>
+				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("أرسلوا نبذة موجزة، وسنعود إليكم لمناقشة احتياج المنشأة والخطة المناسبة.", "Send a short brief and we will get back to you to discuss the right plan.") }}</p>
 			</div>
+			<span id="ybs-process"></span>
 			<ol class="yep-process-track">
 				<li class="yep-process-step">
 					<span class="yep-process-num" lang="en">1</span>
@@ -854,15 +502,6 @@
 					<p>{{ txt("تهيئة الحساب، تدريب الكوادر، والربط الحكومي المعتمد.", "Account setup, team training, and the government connections you need.") }}</p>
 				</li>
 			</ol>
-		</div>
-	</section>
-
-	<section class="sm-section" id="ybs-inquiry">
-		<div class="sm-wrap yep-start-stack">
-			<div class="sm-section-head" data-swarm="side" data-swarm-shape="chat plane">
-				<h2 class="m-0 text-balance font-bold text-ink-gray-9 tracking-[-0.025em] [&:lang(ar)]:tracking-normal text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] [&:lang(ar)]:leading-[1.3]">{{ txt("لنتفق على الخطوة التالية", "Let’s arrange the next step") }}</h2>
-				<p class="mx-auto mt-4 max-w-[40ch] text-[clamp(1.06rem,1.4vw,1.3rem)] leading-relaxed text-ink-gray-5">{{ txt("أرسلوا نبذة موجزة، وسنعود إليكم لمناقشة احتياج المنشأة والخطة المناسبة.", "Send a short brief and we will get back to you to discuss the right plan.") }}</p>
-			</div>
 			<form class="sm-card ybs2-form" id="ybsForm" novalidate>
 				<div class="sm-field-grid">
 					<div class="sm-field">
@@ -942,20 +581,6 @@
 			<div class="sm-card ybs2-success" id="ybsSuccess" hidden tabindex="-1">
 				<p id="ybsSuccessMsg">{{ txt("استلمنا طلبكم، وسنتواصل معكم قريباً.", "We received your request and will contact you soon.") }}</p>
 				<a class="sm-btn sm-btn-outline" href="#ybs-services">{{ txt("العودة إلى الخدمات", "Back to services") }}</a>
-			</div>
-		</div>
-	</section>
-
-	<section class="sm-section">
-		<div class="sm-wrap">
-			<div class="sm-banner">
-				<div class="sm-banner-mosaic" aria-hidden="true">
-					<img class="sm-banner-tile sm-banner-tile-single" src="/assets/yalla_business/images/illustrations/final-cta2.webp?v=20261009f" alt="" width="800" height="520" loading="lazy">
-				</div>
-				<div class="sm-banner-copy">
-					<h2>{{ txt("هل أنتم جاهزون لجمع أعمال منشأتكم في مكان واحد؟", "Ready to bring your business into one place?") }}</h2>
-					<a class="sm-btn sm-btn-on-dark" href="#ybs-inquiry" data-service="marketing">{{ txt("ابدأوا من هنا", "Start here") }}</a>
-				</div>
 			</div>
 		</div>
 	</section>

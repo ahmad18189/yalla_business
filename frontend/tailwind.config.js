@@ -13,7 +13,8 @@ export default {
     "../yalla_business/www/showcase3.html",
     // Only the Yalla UI parts the islands use; add a component here when an island starts using it.
     "../../yalla_ui/vue/src/components/yalla/{SiteHeader,SectionHeading,LanguageSwitcher,YallaProvider}.vue",
-    "../../yalla_ui/vue/src/components/{Button,Icon,Spinner,Tooltip}/**/*.{vue,ts}",
+    "../../yalla_ui/vue/src/components/yalla/{StatCard,StatCardLabel,StatCardValue,LedgerTable,MoneyAmount,Status,StatusDot,Steps,ListPager,ListSort}.vue",
+    "../../yalla_ui/vue/src/components/{Button,Icon,Spinner,Tooltip,TabButtons,Badge}/**/*.{vue,ts}",
     "../../yalla_ui/vue/src/components/Toast/**/*.{vue,ts}",
   ],
 }
