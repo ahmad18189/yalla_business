@@ -1,0 +1,3 @@
+/* Yalla UI's base layer, reduced by postcss.config.js to its CSS variables only (radius, elevation, ink and
+   surface defaults). The element rules (forms, fonts, paragraphs) are dropped so the page keeps its own styles. */
+@tailwind base;

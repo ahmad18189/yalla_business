@@ -1,0 +1,68 @@
+/* Homepage redesign preview (showcase3), phase 1. Loaded after showcase2.css and the Yalla UI islands stylesheet.
+   Everything is scoped to #yb-v3 (the preview's body) so the live page is untouched. */
+
+/* Dots above the section backgrounds, under all content: main stops being one layer, content blocks rise above. */
+#yb-v3 main { z-index: auto; }
+#yb-v3 main .sm-wrap,
+#yb-v3 .sm-proof-viewport,
+#yb-v3 .ybs-story__pin,
+#yb-v3 .ybs-mobile,
+#yb-v3 .ybs-partners-viewport {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero: the living YB mark is the visual, so the inner ring's fill no longer tints it. */
+html.yb-swarm-on #yb-v3 .sm-pulse-ring-1 { background: transparent; }
+
+/* Hero facts as a quiet line of ticks instead of pills. */
+#yb-v3 .sm-hero-chips { gap: 0.4rem 1.25rem; }
+#yb-v3 .sm-hero-chips li {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--ink-gray-5);
+  font-size: 0.95rem;
+}
+#yb-v3 .sm-hero-chips li::before {
+  content: "✓";
+  color: var(--ink-blue-6);
+  font-weight: 700;
+  margin-inline-end: 0.4rem;
+}
+
+/* Phones and small tablets: the headline comes first, then a smaller visual. */
+@media (max-width: 860px) {
+  #yb-v3 .sm-hero-stage {
+    order: 0;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+}
+
+/* Section heads get the Yalla UI SectionHeading width; their own spacing stays. */
+#yb-v3 .sm-section-head { max-width: 48rem; }
+
+/* One button system: the page's own buttons take the Yalla UI look (accent pill, outline pill). */
+#yb-v3 .sm-btn {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-blue-6);
+  color: var(--ink-base, #fff) !important;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+#yb-v3 .sm-btn:hover { background: var(--surface-blue-7); transform: none; }
+#yb-v3 .sm-btn.sm-btn-outline,
+#yb-v3 .sm-btn.sm-btn-ghost {
+  background: var(--surface-base);
+  color: var(--ink-blue-6) !important;
+  border: 1px solid var(--outline-blue-1);
+}
+#yb-v3 .sm-btn.sm-btn-outline:hover,
+#yb-v3 .sm-btn.sm-btn-ghost:hover { border-color: var(--outline-blue-4); background: var(--surface-base); }
+#yb-v3 .sm-btn:focus-visible { outline: 3px solid var(--outline-blue-4); outline-offset: 2px; }

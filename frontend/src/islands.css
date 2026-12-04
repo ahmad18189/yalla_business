@@ -1,0 +1,26 @@
+@import "./yui-base.css";
+@import "@yalla/ui-vue/themes.css";
+
+@tailwind components;
+@tailwind utilities;
+
+/* Scoped reset for Yalla UI islands. Zero specificity (:where), so every utility class still wins. */
+:where(.yb-island, .yb-island *, .yb-island ::before, .yb-island ::after) {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--outline-gray-2, currentColor);
+}
+:where(.yb-island) :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.yb-island) :where(a) { color: inherit; }
+:where(.yb-island) :where(img, svg) { display: block; max-width: 100%; }
+:where(.yb-island) :where(p, h1, h2, h3) { margin: 0; }
+/* The page underlines links; island links (buttons, nav) do not. */
+.yb-island a { text-decoration: none; }
